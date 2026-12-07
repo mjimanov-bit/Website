@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f8f6">
+  <meta name="theme-color" content="#07111f">
   <title>Contact | Parralax</title>
   <meta name="description" content="Contact Parralax about dataset sourcing, development, annotation, and data projects.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M12%2055V9h23c15%200%2023%208%2023%2021S50%2051%2035%2051H25%22%20fill%3D%22none%22%20stroke%3D%22%23263e2c%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M25%2026h26%22%20stroke%3D%22%2378917c%22%20stroke-width%3D%225%22%2F%3E%3C%2Fsvg%3E">
@@ -38,7 +38,23 @@
     footer { padding:30px 0; background:var(--ink); color:#aaa; }
     .footer-content { display:flex; justify-content:space-between; gap:20px; font-size:10px; }
     @media(max-width:700px) { .contact-panel { align-items:flex-start; flex-direction:column; } .footer-content { flex-wrap:wrap; } }
-  </style>
+  
+    /* Matching dark navy and blue contact-page theme */
+    :root { --bg:#07111f; --ink:#edf4ff; --muted:#91a2b9; --line:#1d3048; --accent:#2563eb; }
+    body { background:var(--bg); color:var(--ink); }
+    header { background:rgba(7,17,31,.94); border-color:var(--line); }
+    .back { color:#c6d7ec; }
+    h1 span { color:#6f91bd; }
+    .intro, .note { color:#a7b7cc; }
+    .contact-panel { background:#123d78; color:#f4f8ff; }
+    .label { color:#b9d5ff; }
+    .email { color:#fff; }
+    .btn { background:#2563eb; border-color:#2563eb; color:white; }
+    .btn:hover { background:#3978f5; border-color:#3978f5; }
+    .btn-outline { background:transparent; border-color:#a9c9f4; color:#fff; }
+    .btn-outline:hover { background:rgba(255,255,255,.1); border-color:#fff; }
+    footer { background:#030914; color:#91a2b9; }
+\n  </style>
 </head>
 <body>
   <header>
