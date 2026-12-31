@@ -292,8 +292,21 @@ form.onsubmit = async (event) => {
     statusText.textContent =
       "Request received. We’ll email you to arrange your 15-minute audit.";
   } catch {
-    statusText.textContent =
-      "Couldn’t send your request. Please try again or use the email link below.";
+    // Retain the form and offer an explicit draft if the provider is unavailable.
+    const draft = document.createElement("a");
+    const body = [
+      "Name: " + fields.name,
+      "Work email: " + fields.email,
+      "Company URL: " + fields.company,
+      "Biggest data bottleneck: " + fields.bottleneck,
+    ].join("\r\n");
+    draft.href =
+      "mailto:michael@parralax.dev?subject=Parralax%20audit%20request&body=" +
+      encodeURIComponent(body);
+    draft.textContent =
+      "Open your email app to send the request to michael@parralax.dev";
+    draft.style.textDecoration = "underline";
+    statusText.replaceChildren("Automatic delivery failed. ", draft);
   } finally {
     submit.disabled = false;
   }
