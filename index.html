@@ -1,76 +1,452 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Parralax Geospatial | Environmental and infrastructure monitoring</title>
-<meta name="description" content="Explore geospatial computer vision pilots for river monitoring, wildfire recovery and infrastructure review with Parralax.">
-<link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="geo.css">
-</head>
-<body>
-<main>
-<section class="hero" id="overview">
-<img class="scene" src="river.webp" alt="Illustration of a turquoise river winding through volcanic terrain" fetchpriority="high">
-<header>
-<a class="brand" href="index.html"><img src="mark.svg" alt="">Parralax</a>
-<nav id="nav"><a href="#overview">Overview</a><a href="#applications">Applications</a><a href="#approach">Approach</a></nav>
-<a class="contact" href="contact.html">Get in touch <span>↗</span></a>
-<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">☰</button>
-</header>
-<div class="intro">
-<div class="label">Parralax Geospatial</div>
-<h1>See how the<br>Earth changes<span>.</span></h1>
-<p>We’re building computer vision tools to spot changes in land, water and infrastructure from satellite and drone imagery.</p>
-<a class="cta" href="#applications">Explore applications <b>↓</b></a>
-</div>
-<div class="controls">
-<button aria-label="Previous landscape">←</button><button aria-label="Next landscape">→</button>
-<div class="count">0<span id="num">1</span></div><div class="track"><i></i></div>03
-<div class="caption" aria-live="polite"><strong>Braided river</strong><small>Illustrative imagery</small></div>
-</div>
-</section>
-<section class="section" id="applications">
-<div class="label">Applications</div>
-<h2>What changed on the ground?</h2>
-<div class="grid">
-<article><img src="river.webp" alt=""><h3>River monitoring</h3><p>Compare riverbanks across seasons. Highlight where a channel shifted and identify stretches that warrant a closer look.</p></article>
-<article><img src="fire.webp" alt="Illustration of a forest burn area"><h3>Wildfire recovery</h3><p>Map the extent of a burn and follow vegetation as it returns. Find areas where recovery appears to lag behind nearby forest.</p></article>
-<article><img src="bridge.webp" alt="Illustration of a bridge over a river"><h3>Infrastructure review</h3><p>Check imagery for erosion or debris near roads and bridges. Give field crews a map of places to inspect in person.</p></article>
-</div>
-</section>
-<section class="section" id="approach">
-<div><div class="label">Approach</div><h2>How a pilot works</h2></div>
-<div><details open><summary>01 &nbsp; Define the area</summary><p>Tell us which site you manage and what decision you need to make. We’ll review imagery dates, resolution and coverage together.</p></details>
-<details><summary>02 &nbsp; Compare the imagery</summary><p>We align images of the same area and use computer vision to flag differences. We review those changes for shadows, seasonal variation and other sources of error.</p></details>
-<details><summary>03 &nbsp; Review the findings</summary><p>We’ll walk through an annotated map with your team, point out uncertain findings and agree on what to verify in the field.</p></details></div>
-</section>
-<section class="section end"><div class="label">Pilot inquiries</div><h2>What are you monitoring?</h2><a class="cta" href="contact.html">Discuss a project <b>↗</b></a></section>
-</main>
-<footer>© Parralax Geospatial<a href="#overview">Back to top ↑</a></footer>
-<script>
-const menu = document.querySelector('.menu'), nav = document.querySelector('nav');
-function showMenu(open){
-  nav.classList.toggle('open',open);
-  menu.setAttribute('aria-expanded',String(open));
-  menu.textContent=open?'×':'☰';
-}
-menu.onclick=()=>showMenu(!nav.classList.contains('open'));
-nav.onclick=()=>showMenu(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')showMenu(false)});
-const landscapes=[['river','Braided river'],['fire','Forest burn area'],['bridge','River crossing']];
-let current=0;
-document.querySelectorAll('.controls button').forEach((button,index)=>{
-  button.onclick=()=>{
-    current=(current+(index?1:2))%3;
-    const [file,title]=landscapes[current];
-    const scene=document.querySelector('.scene');
-    scene.src=file+'.webp';
-    scene.alt='Illustration — '+title;
-    document.querySelector('strong').textContent=title;
-    document.querySelector('#num').textContent=current+1;
-    document.querySelector('.track i').style.transform='translateX('+100*current+'%)';
-  };
-});
-</script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parralax | Predictive Revenue Systems</title>
+    <meta
+      name="description"
+      content="Predict churn, prioritize leads and protect margins with machine learning built on your existing business data. Book a free 15-minute data audit."
+    />
+    <link rel="icon" href="logo.svg" />
+    <link
+      rel="preload"
+      href="fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body id="top">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="absolute w-0 h-0"
+      aria-hidden="true"
+    >
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M5 12h14m-6-6 6 6-6 6" />
+        </symbol>
+        <symbol id="out" viewBox="0 0 24 24">
+          <path d="M5 19 19 5M6 5h13v13" />
+        </symbol>
+        <symbol id="pulse" viewBox="0 0 24 24">
+          <path d="M1 12h5l4-10 4 20 4-10h5" />
+        </symbol>
+        <symbol id="users" viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="4" />
+          <path
+            d="M2 21v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2m1-17q6 4 0 8m2 3q4 1 3 6"
+          />
+        </symbol>
+        <symbol id="target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <circle cx="12" cy="12" r="6" />
+          <circle cx="12" cy="12" r="2" />
+        </symbol>
+        <symbol id="box" viewBox="0 0 24 24">
+          <path
+            d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5m-10 5v10M7 4.5l10 5"
+          />
+        </symbol>
+        <symbol id="calendar" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M7 3v4m10-4v4M3 10h18" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <nav
+        class="wrap flex items-center justify-between relative"
+        aria-label="Main"
+      >
+        <a class="brand" href="#top"><img src="logo.svg" alt="" />Parralax</a>
+        <div id="links" class="hidden md:flex gap-9">
+          <a href="#solutions">Solutions</a><a href="#process">How It Works</a
+          ><a href="#cases">Case Studies</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="#audit" class="btn white"
+            >Book a Data Audit <svg><use href="#out" /></svg
+          ></a>
+          <button
+            class="md:hidden"
+            id="menu"
+            aria-controls="links"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <svg viewBox="0 0 24 24"><path d="M2 7h20M2 17h20" /></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="hero relative isolate overflow-hidden">
+        <canvas id="waves" aria-hidden="true"></canvas>
+        <div class="wrap text-center">
+          <div class="eyebrow flex justify-center items-center gap-3">
+            <i></i>PREDICTIVE REVENUE SYSTEMS <span>•</span> PYTHON / SQL / ML
+          </div>
+          <h1>
+            Turn Your Dormant Business<br class="hidden md:block" />
+            Data Into <em>Automated Profit.</em>
+          </h1>
+          <p class="intro mx-auto">
+            We build custom Machine Learning engines on top of your existing
+            databases to predict customer churn, score
+            <span class="whitespace-nowrap">high-intent</span> leads, and
+            eliminate margin leaks—in 14 days.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="#audit" class="btn primary"
+              >Get a Free 15-Minute Data Audit
+              <svg><use href="#arrow" /></svg></a
+            ><a href="#solutions" class="btn secondary"
+              >Explore Solutions
+              <svg class="rotate-90"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="dashboard mx-auto relative">
+          <div class="bar flex items-center">
+            <svg class="signal"><use href="#pulse" /></svg>Revenue Intelligence
+            <span class="live"><i></i>Live demo</span>
+            <label class="ml-auto flex items-center relative"
+              ><svg><use href="#calendar" /></svg>
+              <select id="period" aria-label="Dashboard date range">
+                <option value="30">Last 30 days</option>
+                <option value="7">Last 7 days</option>
+                <option value="90">Last 90 days</option>
+              </select></label
+            >
+          </div>
+          <div class="grid md:grid-cols-[1.68fr_1fr]">
+            <div class="plot min-w-0">
+              <p>Projected Revenue Recovered</p>
+              <div class="flex items-center gap-4 mt-2">
+                <strong id="amount">$48,290</strong
+                ><span class="gain"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="m2 17 7-7 4 4 9-10m-7 0h7v7" /></svg
+                  ><span id="growth">+24.8%</span></span
+                >
+              </div>
+              <div class="relative mt-5">
+                <canvas
+                  id="graph"
+                  role="img"
+                  aria-label="Example cumulative recovery projection"
+                ></canvas
+                ><output id="tip" hidden></output>
+              </div>
+            </div>
+            <div class="feed">
+              <h3>
+                Prediction Feed
+                <b class="flex gap-1 items-end" aria-hidden="true"
+                  ><u></u><u></u><u></u><u></u
+                ></b>
+              </h3>
+              <div>
+                <svg class="alert"><use href="#users" /></svg>
+                <div>
+                  Churn Risk Alert
+                  <p><span id="risk">128</span> customers at risk</p>
+                </div>
+                <small>2m ago</small>
+              </div>
+              <div>
+                <svg><use href="#target" /></svg>
+                <div>
+                  High-Intent Leads
+                  <p><span id="leads">42</span> leads prioritized</p>
+                </div>
+                <small>8m ago</small>
+              </div>
+              <div>
+                <svg class="stock"><use href="#box" /></svg>
+                <div>
+                  Inventory Forecast
+                  <p><span id="stockCount">16</span> SKUs flagged for review</p>
+                </div>
+                <small>14m ago</small>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </section>
+      <section class="wrap block-section">
+        <div class="tag">The opportunity</div>
+        <h2>What happens after the report?</h2>
+        <div class="grid md:grid-cols-2 gap-5">
+          <article class="panel">
+            <h3>Traditional Data &amp; Dashboards</h3>
+            <ul>
+              <li>Last month’s report shows who stopped buying.</li>
+              <li>Analysts rebuild customer lists in spreadsheets.</li>
+              <li>
+                Teams track clicks and opens without knowing what they earned.
+              </li>
+            </ul>
+          </article>
+          <article class="panel positive">
+            <h3>Our ML-Driven Engines</h3>
+            <ul>
+              <li>Risk scores flag buyers before they miss a reorder.</li>
+              <li>Your CRM triggers a win-back sequence automatically.</li>
+              <li>
+                A holdout group helps you measure incremental profit after
+                discounts.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+      <section class="wrap block-section" id="solutions">
+        <div class="tag">Solutions</div>
+        <h2>Where is revenue slipping away?</h2>
+        <div class="grid md:grid-cols-3 gap-4">
+          <article class="panel solution">
+            <svg><use href="#users" /></svg>
+            <h3>Customer Churn &amp; Win-Back Engine</h3>
+            <p>
+              We model purchase recency, frequency, spend and browsing behavior
+              to spot repeat buyers about to lapse. Your email platform sends a
+              timely offer within your margin limits.
+            </p>
+            <a href="#cases" data-case="0">See retention example →</a>
+          </article>
+          <article class="panel solution">
+            <svg><use href="#target" /></svg>
+            <h3>Predictive Lead Scoring</h3>
+            <p>
+              We learn from won and lost deals in your CRM. Reps call the top
+              20% of leads first, while your ad team sees which campaigns
+              attract buyers who actually close.
+            </p>
+            <a href="#cases" data-case="1">See sales example →</a>
+          </article>
+          <article class="panel solution">
+            <svg><use href="#box" /></svg>
+            <h3>Margin &amp; Inventory Forecaster</h3>
+            <p>
+              We combine sales, stock levels and supplier lead times from your
+              POS or ERP database. Buyers get early warnings about demand spikes
+              and slow movers before placing orders.
+            </p>
+            <a href="#cases" data-case="2">See inventory example →</a>
+          </article>
+        </div>
+      </section>
+      <section class="wrap block-section" id="process">
+        <div class="tag">How it works</div>
+        <h2>From raw data to action in 14 days.</h2>
+        <div class="grid md:grid-cols-3 gap-8 steps">
+          <article>
+            <small>01 / Days 1–3</small>
+            <h3>Data Extraction &amp; Audit</h3>
+            <p>
+              We agree on one decision and its financial baseline. Then we
+              inspect a limited export or read-only connection to SQL, Shopify,
+              your CRM, Excel or CSV files.
+            </p>
+          </article>
+          <article>
+            <small>02 / Days 4–10</small>
+            <h3>Custom Engine Deployment</h3>
+            <p>
+              We train on your historical data and test on more recent records.
+              Your margins and cost of a wrong prediction determine when the
+              model should act.
+            </p>
+          </article>
+          <article>
+            <small>03 / Days 11–14</small>
+            <h3>Automated Action</h3>
+            <p>
+              We deploy the workflow with your approval rules. Recommendations
+              land in Slack, email or your CRM, where your team already works.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="wrap block-section" id="cases">
+        <div class="tag">Case studies / Illustrative scenarios</div>
+        <h2>See how the numbers work.</h2>
+        <div class="flex flex-wrap gap-2 mb-5" id="choices">
+          <button aria-pressed="true">E-commerce</button
+          ><button aria-pressed="false">Digital agency</button
+          ><button aria-pressed="false">Distribution</button>
+        </div>
+        <article class="panel split" aria-live="polite">
+          <div>
+            <h3 id="exampleTitle"></h3>
+            <p id="exampleBody"></p>
+          </div>
+          <div>
+            <strong id="value"></strong>
+            <p id="meaning"></p>
+          </div>
+        </article>
+      </section>
+      <section id="roi" class="wrap block-section">
+        <div class="tag">ROI estimator</div>
+        <h2>Estimate your revenue leak.</h2>
+        <div class="split panel">
+          <div>
+            <label for="revenue"
+              >Monthly revenue <output id="monthly" for="revenue"></output
+            ></label>
+            <input
+              id="revenue"
+              type="range"
+              min="25000"
+              max="2000000"
+              step="5000"
+              value="250000"
+            />
+            <label for="customers"
+              >Monthly paying customers
+              <output id="count" for="customers"></output
+            ></label>
+            <input
+              id="customers"
+              type="range"
+              min="10"
+              max="50000"
+              step="10"
+              value="1000"
+            />
+            <p id="average"></p>
+          </div>
+          <div aria-live="polite">
+            <h3>Recoverable Annual Revenue</h3>
+            <strong id="estimate"></strong>
+            <p id="perCustomer"></p>
+            <a href="#audit" class="btn primary mt-6"
+              >Book a Data Audit <svg><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+        <p class="note">
+          This scenario assumes 5–12% of monthly revenue is lost to preventable
+          churn or waste and can be recovered each month for a year. Customer
+          count determines the per-customer figures. Actual recovery depends on
+          your baseline losses. Estimates exclude costs.
+        </p>
+      </section>
+      <section class="wrap block-section split" id="faq">
+        <div>
+          <div class="tag">FAQ</div>
+          <h2>Before we connect.</h2>
+        </div>
+        <div>
+          <details>
+            <summary>
+              How is this different from off-the-shelf AI tools?
+            </summary>
+            <p>
+              We train on your outcomes and set thresholds around your costs. A
+              customer can be likely to churn and still be too expensive to
+              save. Your engine can skip that discount.
+            </p>
+          </details>
+          <details>
+            <summary>Is our company data secure?</summary>
+            <p>
+              Before transferring data, we agree on access, hosting, retention
+              and deletion. We ask for only the fields needed, use read-only
+              access for analysis and scope any write permissions separately.
+              Keep credentials and customer records out of the booking form.
+            </p>
+          </details>
+          <details>
+            <summary>What if our data is messy?</summary>
+            <p>
+              We check duplicate IDs, missing fields and inconsistent dates
+              first. If there’s too little history to test a model reliably,
+              we’ll identify what to collect before you invest in deployment.
+            </p>
+          </details>
+          <details>
+            <summary>How fast do we see ROI?</summary>
+            <p>
+              We target a first live workflow within 14 days of receiving usable
+              data and access. Measuring payback takes at least one sales or
+              reorder cycle. We compare incremental margin against
+              implementation and operating costs.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="wrap block-section split" id="audit">
+        <div>
+          <div class="tag">Free 15-minute data audit</div>
+          <h2>Stop guessing.<br /><em>Start predicting.</em></h2>
+          <p>
+            Bring one decision that’s costing you money. We’ll map the data it
+            needs and agree on how to measure the payoff.
+          </p>
+        </div>
+        <form class="panel grid gap-5" action="/api/audit" method="post">
+          <label
+            >Name<input
+              name="name"
+              autocomplete="name"
+              required
+              maxlength="100"
+              placeholder="Alex Morgan"
+          /></label>
+          <label
+            >Work Email<input
+              name="email"
+              autocomplete="email"
+              type="email"
+              required
+              maxlength="254"
+              placeholder="alex@company.com"
+          /></label>
+          <label
+            >Company URL<input
+              name="company"
+              autocomplete="url"
+              required
+              maxlength="300"
+              inputmode="url"
+              placeholder="company.com"
+          /></label>
+          <label
+            >Biggest Data Bottleneck<textarea
+              name="bottleneck"
+              required
+              maxlength="1500"
+              rows="3"
+              placeholder="Where are you losing time or revenue?"
+            ></textarea>
+          </label>
+          <input
+            type="text"
+            name="fax"
+            style="display: none"
+            hidden
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+          <button class="btn primary">
+            Request My Free Audit <svg><use href="#arrow" /></svg>
+          </button>
+          <p role="status" id="status">We’ll email you to arrange a time.</p>
+        </form>
+      </section>
+    </main>
+    <footer class="wrap flex flex-wrap items-center justify-between gap-6">
+      <a href="#top" class="brand"><img src="logo.svg" alt="" />Parralax</a
+      ><a href="mailto:michael@parralax.dev">michael@parralax.dev</a
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
