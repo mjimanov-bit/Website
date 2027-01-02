@@ -35,6 +35,7 @@ function drawWaves() {
   const { ctx, w, h } = surface(canvas);
   canvas.style.top =
     document.querySelector(".dashboard").offsetTop - 326 + "px";
+  // Reset the seed on every redraw so resizing keeps the same wave pattern.
   let seed = 21;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   // Two fans of fine lines converge behind the dashboard.
@@ -146,6 +147,8 @@ function chart(cursor) {
   ctx.lineTo(left, bottom);
   ctx.fillStyle = fill;
   ctx.fill();
+  // Clamp pointers in the chart margins to the nearest endpoint.
+  // Without a pointer, show the latest sample.
   const index =
     cursor == null
       ? 120
