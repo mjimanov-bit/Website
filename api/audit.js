@@ -24,6 +24,7 @@ module.exports = async function audit(req, res) {
   ) {
     return res.status(400).json({ ok: false });
   }
+  // Keep this destructuring in sync with the key order in limits.
   const [name, email, company, bottleneck] = Object.keys(limits).map((key) =>
     body[key].trim(),
   );
@@ -66,6 +67,7 @@ module.exports = async function audit(req, res) {
         text,
       }),
     });
+    // A successful status alone does not confirm a message was queued.
     const receipt = await result.json();
     if (result.ok && receipt?.id) return res.status(201).json({ ok: true });
     console.error("Audit delivery rejected", result.status);
